@@ -72,3 +72,34 @@ const departments = {
 }
 
 console.log(departments);
+
+console.log(`De afdeling Sales heeft ${departments.sales.numberOfEmployees} medewerkers`);
+console.log(`Marketing is een leuke afdeling om te werken. ${departments.marketing.description}.`);
+console.log(`De afdeling Customer Service heeft ${departments["customer-service"].numberOfEmployees} medewerkers`);
+console.log(`Sales is een uitdagende afdeling om te werken als Verkoopmanager. ${departments.sales.jobs[1].description}`)
+
+const userInput = prompt("Over welke afdeling wil je meer informatie? Kies uit: [marketing / sales / customer-service]");
+document.getElementById("role-title").textContent = `${userInput}`;
+
+if (userInput === "marketing" || userInput === "sales" || userInput === "customer-service") {
+    document.getElementById("role-description").textContent = `Je koos ${userInput}. ${departments[userInput].description}`;
+
+} else {
+    document.getElementById("error-message").textContent = "Ongeldige keuze. Probeer het opnieuw door de pagina te verversen.";
+}
+
+document.getElementById("department-description").textContent = `${userInput} is een leuke afdeling om te werken. Er werken op dit moment ${departments[userInput].numberOfEmployees} medewerkers.`;
+
+const userInputTwo = prompt(
+    `Je koos ${userInput}. Over welke functie wil je meer weten? Voer een getal tussen 0 en 3 in."
+    0: ${departments[userInput].jobs[0].title},
+    1: ${departments[userInput].jobs[1].title},
+    2: ${departments[userInput].jobs[2].title},
+    3: ${departments[userInput].jobs[3].title}`
+);
+
+if (userInputTwo === "0" || userInputTwo === "1" || userInputTwo === "2" || userInputTwo === "3") {
+    document.getElementById("role-description").textContent = `Je koos ${departments[userInput].jobs[userInputTwo].title}. Een uitdagende rol!${departments[userInput].jobs[userInputTwo].description}`;
+} else {
+    document.getElementById("error-message").textContent = "Ongeldige keuze. Probeer het opnieuw door de pagina te verversen.";
+}
